@@ -111,7 +111,7 @@ h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(38
 dialog{border:0;padding:0;background:var(--panel);color:var(--ivory);width:min(1100px,94vw);max-height:92vh;border-radius:8px;overflow:hidden}
 dialog::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(4px)}
 .dlg{display:grid;grid-template-columns:1.15fr 1fr;max-height:92vh}
-.gal{background:#05070f;display:flex;flex-direction:column;min-height:0}
+.gal{background:var(--panel2);display:flex;flex-direction:column;min-height:0}
 .gal .main{flex:1;min-height:320px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .gal .main img{max-height:70vh;width:100%;object-fit:contain}
 .gal .main .tile{min-height:360px}
@@ -157,6 +157,19 @@ dialog::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(4px)}
 
 /* 소개 */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sk article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
+.sk h3{margin:0 0 14px;font-size:18px;letter-spacing:-.02em}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{background:var(--night);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:15px}
+.cert-h{margin:48px 0 8px;font-size:22px;letter-spacing:-.02em}
+.cert{width:100%;border-collapse:collapse}
+.cert th,.cert td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line);font-weight:400}
+.cert th{font-weight:700;width:46%}
+.cert td:nth-child(2){color:var(--gold-d);font-weight:700;width:18%}
+.cert td:last-child{color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.sk{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sk{grid-template-columns:1fr}.cert th{width:auto}.cert td:nth-child(2){width:auto}}
 .about q{display:block;quotes:none;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.2}
 .about p{margin:0 0 16px;color:var(--soft)}
 .facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
@@ -213,6 +226,7 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
     <nav aria-label="바로가기">
       <a href="#projects">프로젝트</a>
       <a href="#lab">AI 서비스 실습</a>
+      <a href="#skills">도구·자격</a>
       <a href="#about">소개</a>
       <a href="#contact">연락처</a>
     </nav>
@@ -328,6 +342,29 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
           <div class="links"><a class="btn" href="english.html">기록 페이지 보기</a></div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills &amp; Tools</h2>
+      <p class="sub">이력서와 포트폴리오에 적은 도구와 자격이에요. 숙련도 단계는 따로 적지 않았습니다.</p>
+      <div class="sk">
+        <article><h3>마케팅 · 데이터</h3><ul><li>Google Analytics</li><li>IBM SPSS</li><li>Excel</li><li>PowerPoint</li><li>Word</li><li>한글</li></ul></article>
+        <article><h3>콘텐츠 제작</h3><ul><li>Photoshop</li><li>Illustrator</li><li>Premiere Pro</li><li>Audition</li><li>Fusion 360</li></ul></article>
+        <article><h3>음악 · 사운드</h3><ul><li>Pro Tools</li><li>Cubase</li></ul></article>
+        <article><h3>AI · 웹</h3><ul><li>Claude Code</li><li>GitHub</li><li>Vercel</li><li>Visual Studio</li><li>HTML·CSS·Python 기초 학습</li></ul></article>
+      </div>
+      <h3 class="cert-h">자격 · 어학</h3>
+      <table class="cert"><tbody>
+        <tr><th scope="row">TOEIC</th><td>860</td><td>2025.08</td></tr>
+        <tr><th scope="row">OPIc</th><td>IH</td><td>2025.07</td></tr>
+        <tr><th scope="row">JLPT</th><td>N3</td><td>2025.08</td></tr>
+        <tr><th scope="row">Google Analytics Individual Qualification</th><td>취득</td><td>2025.12</td></tr>
+        <tr><th scope="row">컴퓨터활용능력</th><td>1급</td><td>2022.03</td></tr>
+        <tr><th scope="row">Pro Tools Certified User</th><td>Lv. 110</td><td>2023.05</td></tr>
+        <tr><th scope="row">Autodesk Certified User (ACU)</th><td>취득</td><td>2020.07</td></tr>
+      </tbody></table>
     </div>
   </section>
 
