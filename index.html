@@ -174,7 +174,7 @@ dialog::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(4px)}
 .fdlg ul{margin:0;padding-left:20px}.fdlg li{margin:5px 0;font-size:15.5px;line-height:1.65}
 .fdlg .fnote{margin-top:26px;padding:14px 16px;background:var(--panel);border-left:4px solid var(--gold);border-radius:4px;font-size:14.5px;color:var(--soft)}
 .fdlg .fnote b{display:block;margin-bottom:4px}
-.fdlg .fmeta{margin:0 0 6px}.fdlg .fmeta div{margin:12px 0}.fdlg dt{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--mute)}.fdlg dd{margin:2px 0 0;font-size:16px;font-weight:600}.fdlg .flinks{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}.fdlg .flinks li{margin:0}.fdlg .flinks a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;font-weight:600}.fdlg .flinks a:hover{color:var(--gold)}.fdlg .flinks i{font-style:normal;color:var(--mute)}.fdlg .fa{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fdlg .fmeta{margin:0 0 6px}.fdlg .fmeta div{margin:12px 0}.fdlg dt{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--mute)}.fdlg dd{margin:2px 0 0;font-size:16px;font-weight:600}.fdlg .flinks{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid var(--line)}.fdlg .flinks li{margin:0}.fdlg .flinks a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:17px;font-weight:600}.fdlg .flinks a:hover{color:var(--gold)}.fdlg .flinks i{font-style:normal;color:var(--mute)}.fdlg p.fa{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}.fdlg .fa{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(max-width:560px){.fdlg .fin{padding:22px 20px 24px}.fdlg h3{font-size:23px}}
 .lab{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:20px 40px;align-items:start;padding:44px 0;border-top:1px solid var(--line)}
 .lgal{min-width:0}
@@ -809,7 +809,7 @@ g:[['집 모으기',['집 구하러 가기: 직방·다방·피터팬·네이버
 ['매물 링크로 정보 채우기 (반자동)',['요청 문구를 Claude 채팅에 붙여 넣고, 받은 결과를 다시 붙여 넣는 방식이에요']],
 ['쓰는 방식',['설치·가입 없이 브라우저에서 열어요 (폰·PC 모두)','입력한 내용은 내 브라우저에만 저장되고 서버로 보내지 않아요','파일 1개짜리 웹앱이라 내려받아 index.html을 열어도 돼요']]],
 n:['모든 판정은 참고용이며 법률·금융 자문이 아니에요. 계약 전에는 등기부등본·건축물대장을 직접 확인하세요.','공공데이터(실거래가·시세·건축물대장) 조회는 가상(샘플) 데이터예요.','정책 자격 기준은 기획 당시 값이고 매년 바뀌어요. 신청 전 공식 안내를 확인하세요.','아직 실제 사용자 검증 전인 MVP(가장 작은 첫 버전)예요.'],
-r:'기획(PRD) · 화면 구성 · Claude Code로 구현·배포',o:'PRD 1건 · 웹앱 1개(파일 1개) · Vercel 공개 배포',l:[['서비스','https://chogasamgan-mvp.vercel.app'],['소개 영상 (약 25초)','assets/video/chogasamgan-intro.mp4'],['기획서 · PRD','https://github.com/jeongwonHuh/chogasamgan-mvp/blob/main/PRD.md'],['코드 · GitHub','https://github.com/jeongwonHuh/chogasamgan-mvp']]},
+r:'기획(PRD) · 화면 구성 · Claude Code로 구현·배포',o:'PRD 1건 · 웹앱 1개(파일 1개) · Vercel 공개 배포',su:'https://chogasamgan-mvp.vercel.app',gu:'https://github.com/jeongwonHuh/chogasamgan-mvp',l:[['소개 영상 (약 25초)','assets/video/chogasamgan-intro.mp4'],['기획서 (서비스 소개 페이지)','https://chogasamgan.vercel.app'],['PRD','https://github.com/jeongwonHuh/chogasamgan-mvp/blob/main/PRD.md']]},
 memo:{t:'메모메이트(MemoMate) — 모든 기능',lead:'내 메모의 짝꿍이 되어 주는 앱이에요. 메모·Todo·캘린더를 한 화면에서 쓰고 서로 연결하는 개인 생산성 웹앱이에요. “적고(메모) → 할 일로 바꾸고(Todo) → 날짜에 올리는(캘린더)” 흐름을 한 앱에서 끝내요.',
 g:[['메모',['제목 3단계(Head / Sub-head / Normal)','굵게·기울임·밑줄·취소선, 형광펜 4색, 목록','체크박스 줄, #태그, 고정, 검색']],
 ['Todo',['마감일·시간, 우선순위(높음·보통·낮음)','오늘 / 이번 주 / 전체 / 완료 보기','원본 메모와 연결']],
@@ -819,7 +819,7 @@ g:[['메모',['제목 3단계(Head / Sub-head / Normal)','굵게·기울임·밑
 ['✨ AI 기능 (내려받아 실행할 때만)',['3줄 요약: 긴 메모를 3줄로 요약해 메모 맨 위에 추가','할 일 찾기: 메모에서 할 일 후보를 찾아 골라서 Todo에 추가','한 줄 입력: “다음 주 화요일 3시 팀 회의” → 날짜·시간·제목 자동 채움','태그 추천, 글 다듬기(맞춤법·문장 정리)','오늘 브리핑: 오늘 일정·할 일로 순서 제안','대화로 추가: “오늘은 뭐하세요?”에 답하면 일정·할 일을 찾아 확인 후 추가','AI 결과는 모두 미리보기로 먼저 보여 주고, 확인해야 반영돼요']],
 ['실행 방법',['웹: 설치 없이 브라우저에서 바로 체험 (AI는 꺼져 있어요)','내려받기: Python 3가 있으면 시작 파일을 더블클릭','단독 프로그램(Mac 앱): Apple 칩 Mac에서 직접 확인했어요','단독 프로그램(Windows exe): 만들기는 성공했지만 Windows에서 실제로 켜 본 것은 아직이에요']]],
 n:['웹 체험 버전에서는 AI 기능이 꺼져 있어요. AI는 Claude CLI 로그인 또는 API 키로 내려받아 실행할 때 쓸 수 있어요.','AI 버튼을 누르면 해당 메모 내용이 Anthropic으로 전송돼요. 다른 사람의 개인정보나 비밀번호가 담긴 내용에는 쓰지 마세요.','화면의 예시 데이터는 가상이고, MIT 라이선스로 공개했어요.'],
-r:'기획(PRD) · AI 기능 설계 · Claude Code로 구현·배포',o:'PRD · AI 설계 문서 · 웹앱 · Mac 앱(Apple 칩 Mac에서 확인)',l:[['서비스','https://memo-planner-sigma.vercel.app'],['소개 영상 (약 25초)','assets/video/memomate-intro.mp4'],['기획서 · PRD','https://github.com/jeongwonHuh/memo-planner/blob/main/PRD.md'],['AI 설계 문서','https://github.com/jeongwonHuh/memo-planner/blob/main/PLAN-2%EB%8B%A8%EA%B3%84-AI.md'],['코드 · GitHub','https://github.com/jeongwonHuh/memo-planner']]}
+r:'기획(PRD) · AI 기능 설계 · Claude Code로 구현·배포',o:'PRD · AI 설계 문서 · 웹앱 · Mac 앱(Apple 칩 Mac에서 확인)',su:'https://memo-planner-sigma.vercel.app',gu:'https://github.com/jeongwonHuh/memo-planner',l:[['소개 영상 (약 25초)','assets/video/memomate-intro.mp4'],['PRD','https://github.com/jeongwonHuh/memo-planner/blob/main/PRD.md'],['AI 설계 문서','https://github.com/jeongwonHuh/memo-planner/blob/main/PLAN-2%EB%8B%A8%EA%B3%84-AI.md']]}
 };
 (function(){
   var dl=document.getElementById('fdlg'),bd=document.getElementById('fd-b');if(!dl||!dl.showModal)return;
@@ -829,7 +829,8 @@ r:'기획(PRD) · AI 기능 설계 · Claude Code로 구현·배포',o:'PRD · A
       +'<dl class="fmeta"><div><dt>ROLE</dt><dd>'+e(d.r)+'</dd></div><div><dt>OUTPUT</dt><dd>'+e(d.o)+'</dd></div></dl>'
       +d.g.map(function(g){return '<h4>'+e(g[0])+'</h4><ul>'+g[1].map(function(i){return '<li>'+e(i)+'</li>'}).join('')+'</ul>'}).join('')
       +'<div class="fnote"><b>알아두세요</b><ul>'+d.n.map(function(i){return '<li>'+e(i)+'</li>'}).join('')+'</ul></div>'
-      +'<ul class="flinks">'+d.l.map(function(a){return '<li><a href="'+a[1]+'"'+(/\.mp4$/.test(a[1])?' data-video="'+a[1]+'"':' target="_blank" rel="noopener"')+'><span>'+e(a[0])+'</span><i aria-hidden="true">↗</i></a></li>'}).join('')+'</ul>';
+      +'<ul class="flinks">'+d.l.map(function(a){return '<li><a href="'+a[1]+'"'+(/\.mp4$/.test(a[1])?' data-video="'+a[1]+'"':' target="_blank" rel="noopener"')+'><span>'+e(a[0])+'</span><i aria-hidden="true">↗</i></a></li>'}).join('')+'</ul>'
+      +'<p class="fa"><a class="btn" href="'+d.su+'" target="_blank" rel="noopener">바로 써 보기</a><a class="btn gh" href="'+d.gu+'" target="_blank" rel="noopener">GitHub 코드 보기 ↗</a></p>';
     dl.showModal();dl.scrollTop=0}
   document.addEventListener('click',function(ev){var b=ev.target.closest('[data-feat]');if(b){open(b.dataset.feat)}});
   var vd=document.getElementById('vdlg'),vv=document.getElementById('vd-v');
