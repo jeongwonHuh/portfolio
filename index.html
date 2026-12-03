@@ -85,6 +85,11 @@ h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(38
 .count{margin-left:auto;font-size:14px;color:var(--mute)}
 .plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .plist li[hidden]{display:none}
+.plist li.grp{display:flex;align-items:baseline;gap:14px;padding:38px 0 14px;border-bottom:1px solid var(--gold)}
+.plist li.grp[hidden]{display:none}
+.grp .gk{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.025em}
+.grp .ge{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.grp .gn{margin-left:auto;font-size:14px;color:var(--mute)}
 .row{display:grid;grid-template-columns:150px 1fr 220px 40px;gap:20px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:26px 0;cursor:pointer}
 .row .yr{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
 .row .tt{font-size:clamp(19px,2.2vw,26px);font-weight:700;letter-spacing:-.025em;line-height:1.35}
@@ -390,7 +395,7 @@ var P=[
   b:[['한 일',['자체 설문(N=71)과 포토 부스·스튜디오 경쟁사 비교로 “이용 선호는 높지만 인지도와 차별 이미지가 약하다”고 진단','“일상 기록”에서 “자아 탐색”으로 가치를 넓히는 ‘PRISM / PHOTOISM’ 콘셉트 제안']],['결과',['인지 → 경험 → 확산 단계의 IMC 전략(콘텐츠 협업, SNS·옥외광고, 한정 프레임, 체험 이벤트) 기획','실천마케팅학회 기업 산학협력에서 최우수상']]]},
  {id:'qanda',y:'2022.03',t:'AI 학습 플랫폼 글로벌 앱 유저 모집 · 한국/멕시코 현지화 전략',s:'산학협력 장려상(3위) · 기여도 80%',f:['strategy'],im:[],
   b:[['한 일',['한국 에듀테크 경쟁사 분석, 멕시코 현지 학생 인터뷰','타깃 행동 패턴 조사와 페르소나 설계, 국가별 브랜드 포지셔닝 도출']],['결과',['학습 커뮤니티 구축과 바이럴 확산 IMC 전략, 참여형 이벤트·인플루언서 연계 제안']]]},
- {id:'cu',y:'2022.04–05',t:'신협ON뱅크 MZ세대 사용 증대 방안',s:'산학협력 입상 · 기여도 70%',f:['strategy'],im:[],
+ {id:'cu',y:'2022.04–05',t:'신협ON뱅크 MZ세대 사용 증대 방안',s:'산학협력 입상 · 기여도 70%',f:['strategy'],im:[{s:'cu-1',a:'신협 제안 시안: 모임통장 화면(예시 금액)'}],
   b:[['한 일',['앱테크·금융 플랫폼 시장과 경쟁 환경 분석, MZ세대 금융 이용 행태 조사']],['결과',['브랜드 차별화 콘셉트와 신규 고객 유입·서비스 활성화를 위한 IMC 전략, 사용자 참여·커뮤니티 기반 고객 경험 전략 제안']]]},
  {id:'ext',y:'학회 대외협력부장',t:'산학협력 수주 프로세스 개선',s:'50개사 제안 → 10건 미팅 → 최종 2건 성사',f:['external','strategy'],im:[],
   b:[['문제',['학회 소개와 수상 실적 중심의 일괄 제안이라 기업의 협업 필요성이 전달되지 않음','대기업 중심이라 접촉 범위가 좁고, 기업이 학회 역량을 확인하기 어려움']],['해결과 결과',['기업별 맞춤 제안서로 개편하고, 중소기업·스타트업과 타 학회 연합으로 접촉 범위 확대','홈페이지·SNS를 개편했더니 기업이 먼저 연락해 ‘신협 × SK브로드밴드’ 연합 프로젝트 성사','상금 약 300만 원 규모 2건 성사, 학회원 30명 대상 만족도 4.8/5.0']]]},
@@ -437,19 +442,27 @@ function media(p,cls){return p.im.length?'<img src="'+I+p.im[0].s+'.jpg" alt="" 
 
 /* 목록 */
 var list=$('#plist');
-P.forEach(function(p,i){
-  var li=document.createElement('li'); li.dataset.f=p.f.join(' ');
-  li.innerHTML='<button class="row" type="button" data-i="'+i+'" aria-haspopup="dialog">'
-   +'<span class="th">'+media(p)+'</span>'
-   +'<span class="yr">'+esc(p.y)+'</span>'
-   +'<span class="tt">'+esc(p.t)+'<small>'+esc(p.s)+'</small></span>'
-   +'<span class="tg">'+p.f.map(function(k){return TAG[k]}).join(' · ')+'</span>'
-   +'<span class="ar" aria-hidden="true">→</span></button>';
-  list.appendChild(li);
+var GROUPS=[['strategy','마케팅 전략','Marketing Strategy'],['cmarketing','콘텐츠 마케팅','Content Marketing'],['creation','콘텐츠 제작','Content Creation'],['event','행사 운영','Event Management'],['external','대외 협력','External Relationship']];
+GROUPS.forEach(function(g){
+  var items=[];P.forEach(function(p,i){if(p.f[0]===g[0])items.push(i)});
+  if(!items.length)return;
+  var h=document.createElement('li');h.className='grp';
+  h.innerHTML='<span class="gk">'+g[1]+'</span><span class="ge">'+g[2]+'</span><span class="gn">'+items.length+'개</span>';
+  list.appendChild(h);
+  items.forEach(function(i){var p=P[i];
+    var li=document.createElement('li'); li.dataset.f=p.f.join(' ');
+    li.innerHTML='<button class="row" type="button" data-i="'+i+'" aria-haspopup="dialog">'
+     +'<span class="th">'+media(p)+'</span>'
+     +'<span class="yr">'+esc(p.y)+'</span>'
+     +'<span class="tt">'+esc(p.t)+'<small>'+esc(p.s)+'</small></span>'
+     +'<span class="tg">'+p.f.map(function(k){return TAG[k]}).join(' · ')+'</span>'
+     +'<span class="ar" aria-hidden="true">→</span></button>';
+    list.appendChild(li);
+  });
 });
 var chips=[].slice.call(document.querySelectorAll('.chip')),count=$('#count');
 function filter(f){
-  var n=0;[].slice.call(list.children).forEach(function(li){var ok=f==='all'||li.dataset.f.split(' ').indexOf(f)>-1;li.hidden=!ok;if(ok)n++});
+  var n=0;[].slice.call(list.children).forEach(function(li){if(li.classList.contains('grp')){li.hidden=f!=='all';return}var ok=f==='all'||li.dataset.f.split(' ').indexOf(f)>-1;li.hidden=!ok;if(ok)n++});
   chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.f===f))});
   count.textContent=n+'개';
 }
