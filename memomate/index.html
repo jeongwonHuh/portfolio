@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메모메이트 MemoMate | 메모·Todo·캘린더를 잇는 웹앱</title>
+<meta name="description" content="적고(메모) → 할 일로 바꾸고(Todo) → 날짜에 올리는(캘린더) 흐름을 한 앱에서 끝내는 개인 생산성 웹앱. 기획 배경과 기능을 소개합니다.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--paper:#EDE9FF;--card:#F8F6FF;--ink:#2B2358;--mute:#6A6396;--acc:#6B58E6;--line:#D6CFFA;--ok:#4F9D69}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.75;word-break:keep-all}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:var(--mute);text-decoration:none}.top a:hover{color:var(--acc)}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(44px,9vw,76px);line-height:1.15;margin:0 0 6px}
+.hero h1 span{color:var(--acc);font-size:.5em;margin-left:.2em}
+.slogan{font-family:'Jua',sans-serif;font-size:clamp(20px,3.4vw,28px);margin:6px 0 12px}
+.hero p.sub{color:var(--mute);font-size:17px;margin:0 auto 24px;max-width:560px}
+.cover{max-width:560px;margin:0 auto 28px;border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(75,63,179,.2)}
+.cover svg{display:block;width:100%;height:auto}.cover svg text{font-family:'Jua',sans-serif}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15.5px;background:transparent}
+.btn.fill{background:var(--ink);color:#fff}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-family:'Jua',sans-serif;font-weight:400;font-size:clamp(26px,4.4vw,34px);margin:0 0 14px;line-height:1.35}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:18px}
+.note{background:#FFF3CF;border:1px solid #E8C96A;border-radius:12px;padding:12px 16px;font-size:15px;margin:16px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--mute);margin:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:var(--card);border-radius:12px;overflow:hidden;font-size:15.5px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}th{background:#E2DBFF}
+ul.ck{padding-left:20px;margin:8px 0}ul.ck li{margin:5px 0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.feat .card h3{color:var(--acc);font-size:17px}.feat ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--acc);border-radius:999px;padding:4px 14px;font-size:14.5px;background:#fff;font-weight:600}
+video{width:100%;border-radius:16px;background:#000;margin-top:14px}
+.links{display:grid;margin-top:14px;border-top:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
+.links a:hover{color:var(--acc)}
+footer{padding:40px 0 60px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:720px){.cards,.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><span>메모메이트 서비스 소개 · 기획서</span><a href="../index.html">← 허정원 포트폴리오로</a></div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>메모메이트 <span>MemoMate</span></h1>
+  <p class="slogan">적고 → 할 일로 → 날짜에</p>
+  <p class="sub">메모·Todo·캘린더를 한 화면에서 쓰고 서로 연결하는 개인 생산성 웹앱이에요. 내 메모의 짝꿍이 되어 줘요.</p>
+  <div class="cover"><svg viewBox="0 0 600 420" role="img" aria-label="연필 안테나를 단 보라색 캐릭터와 서비스 이름 메모메이트">
+<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE9FF"/><stop offset="1" stop-color="#DDF5EC"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="#A79EF0" opacity=".55"/></pattern></defs>
+<rect width="600" height="420" fill="url(#g2)"/><rect width="600" height="420" fill="url(#dots)"/>
+<text x="300" y="92" text-anchor="middle" class="ctt f2" font-size="70" fill="#4B3FB3" style="stroke:#fff">메모메이트</text>
+<text x="300" y="124" text-anchor="middle" class="f2" font-size="21" fill="#6A62B8">MemoMate · 적고, 할 일로, 날짜에</text>
+<g class="fl"><g transform="rotate(-9 96 190)"><rect x="56" y="150" width="84" height="80" rx="6" fill="#FFE27A"/><path d="M118 230 l22-22 v22z" fill="#F2C94C"/><rect x="68" y="168" width="52" height="7" rx="3.5" fill="#E8B923"/><rect x="68" y="184" width="40" height="7" rx="3.5" fill="#E8B923"/><rect x="68" y="200" width="46" height="7" rx="3.5" fill="#E8B923"/></g></g>
+<g class="fl2"><g transform="rotate(8 504 200)"><rect x="462" y="158" width="84" height="80" rx="6" fill="#FFB8D0"/><path d="M524 238 l22-22 v22z" fill="#F58BB0"/><path d="M476 180 l9 9 l15-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="476" y="204" width="54" height="7" rx="3.5" fill="#F58BB0"/></g></g>
+<g class="fl"><g transform="rotate(-5 520 318)"><rect x="486" y="290" width="68" height="62" rx="6" fill="#B7EBD4"/><path d="M536 352 l18-18 v18z" fill="#7ED3B0"/><rect x="498" y="306" width="42" height="7" rx="3.5" fill="#4FBF95"/><rect x="498" y="322" width="30" height="7" rx="3.5" fill="#4FBF95"/></g></g>
+<g class="fl2"><rect x="44" y="282" width="78" height="70" rx="12" fill="#fff" stroke="#7C6CF0" stroke-width="4"/><rect x="44" y="282" width="78" height="22" rx="12" fill="#7C6CF0"/><rect x="44" y="294" width="78" height="10" fill="#7C6CF0"/><g fill="#7C6CF0"><circle cx="64" cy="322" r="4.5"/><circle cx="84" cy="322" r="4.5"/><circle cx="104" cy="322" r="4.5" fill="#FF8FA3"/><circle cx="64" cy="338" r="4.5"/><circle cx="84" cy="338" r="4.5"/></g></g>
+<ellipse cx="262" cy="384" rx="26" ry="13" fill="#5D4EDB"/><ellipse cx="338" cy="384" rx="26" ry="13" fill="#5D4EDB"/>
+<path d="M214 318 Q168 312 158 270" stroke="#7C6CF0" stroke-width="18" stroke-linecap="round" fill="none"/>
+<path d="M386 318 Q432 304 442 260" stroke="#7C6CF0" stroke-width="18" stroke-linecap="round" fill="none"/>
+<path d="M300 176 C214 176 196 252 196 304 C196 358 244 386 300 386 C356 386 404 358 404 304 C404 252 386 176 300 176Z" fill="#7C6CF0"/>
+<ellipse cx="300" cy="294" rx="76" ry="58" fill="#fff"/>
+<circle cx="272" cy="284" r="9" fill="#2B2358"/><circle cx="328" cy="284" r="9" fill="#2B2358"/><circle cx="275" cy="281" r="3" fill="#fff"/><circle cx="331" cy="281" r="3" fill="#fff"/>
+<ellipse cx="254" cy="308" rx="12" ry="7" fill="#FFB5C8"/><ellipse cx="346" cy="308" rx="12" ry="7" fill="#FFB5C8"/>
+<path d="M286 306 Q300 324 314 306 Z" fill="#FF8FA3" stroke="#2B2358" stroke-width="3.5" stroke-linejoin="round"/>
+<g class="fl2"><rect x="290" y="132" width="20" height="54" rx="3" fill="#FFD25E" stroke="#E8AE2E" stroke-width="3"/><path d="M290 132 l10-24 l10 24z" fill="#F7DDB5" stroke="#E8AE2E" stroke-width="3" stroke-linejoin="round"/><path d="M296 120 l4-12 l4 12z" fill="#2B2358"/><rect x="290" y="176" width="20" height="12" rx="3" fill="#FF8FA3"/></g>
+<g class="fl"><rect x="120" y="236" width="44" height="44" rx="11" fill="#fff" stroke="#7C6CF0" stroke-width="4"/><path d="M130 258 l9 10 l16-20" stroke="#34B27B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+<g fill="#fff"><path d="M430 176 l4 10 l10 4 l-10 4 l-4 10 l-4-10 l-10-4 l10-4z"/><path d="M168 150 l3 8 l8 3 l-8 3 l-3 8 l-3-8 l-8-3 l8-3z"/></g>
+</svg></div>
+  <div class="btns"><a class="btn fill" href="https://memo-planner-sigma.vercel.app" target="_blank" rel="noopener">바로 써 보기</a><a class="btn" href="#video">소개 영상 보기</a><a class="btn" href="#why">기획 배경 보기</a></div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>왜 만들었나요</h2>
+  <p class="lead">메모 앱, 캘린더 앱, 할 일 앱을 따로 쓰면 내용이 흩어지고 놓치게 돼요. 메모 안에 적어 둔 할 일이나 약속이 실제 일정·할 일 목록으로 옮겨지지도 않고요.</p>
+  <ul class="ck">
+    <li><b>해결하려는 문제</b>: 기록, 할 일, 일정이 서로 다른 앱에 있어 흩어지고 놓친다.</li>
+    <li><b>타깃 사용자</b>: 수업 필기, 회의록, 일정 관리를 함께 하는 대학생·취업 준비생·초기 직장인.</li>
+    <li><b>핵심 아이디어</b>: 세 기능을 따로 제공하는 대신 <b>서로 연결</b>한다.</li>
+  </ul>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>이렇게 이어져요</h2>
+  <div class="cards">
+    <div class="card"><span class="n">1</span><h3>적고 (메모)</h3><p>제목 3단계, 굵게·기울임·밑줄·취소선, 형광펜 4색, 체크박스 줄, #태그로 편하게 적어요.</p></div>
+    <div class="card"><span class="n">2</span><h3>할 일로 바꾸고 (Todo)</h3><p>메모 문장을 “할 일로 보내기”로 옮기면 마감일·우선순위를 붙일 수 있고, 체크박스 완료 상태가 서로 동기화돼요.</p></div>
+    <div class="card"><span class="n">3</span><h3>날짜에 올리고 (캘린더)</h3><p>월간·주간 캘린더의 날짜 칸에 일정, 마감 할 일, “@12/3”으로 적은 메모가 함께 보여요.</p></div>
+  </div>
+</div></section>
+
+<section id="video"><div class="wrap">
+  <h2>소개 영상</h2>
+  <p>보따리를 멘 시골쥐가 서울에서 할 일을 놓치다가 메모메이트를 만나는 이야기로 만든 약 23초 영상이에요. 이야기는 상상으로 만든 예시이고, 화면 속 데이터는 가상이에요.</p>
+  <video controls playsinline preload="metadata" src="../assets/video/memomate-intro.mp4"></video>
+  <p style="margin-top:10px;font-size:14.5px"><a href="../assets/video/memomate-intro.mp4" target="_blank" rel="noopener">영상이 나오지 않으면 새 탭에서 열기 ↗</a></p>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>기능 한눈에 보기</h2>
+  <div class="feat">
+    <div class="card"><h3>메모</h3><ul><li>제목 3단계(Head / Sub-head / Normal)</li><li>형광펜 4색, 목록, 체크박스 줄</li><li>#태그, 고정, 검색</li></ul></div>
+    <div class="card"><h3>Todo</h3><ul><li>마감일·시간, 우선순위(높음·보통·낮음)</li><li>오늘 / 이번 주 / 전체 / 완료 보기</li><li>원본 메모와 연결</li></ul></div>
+    <div class="card"><h3>캘린더</h3><ul><li>월간·주간 보기, 일정 추가</li><li>일정·마감 할 일·“@12/3” 메모를 한 칸에</li></ul></div>
+    <div class="card"><h3>서로 연결하기</h3><ul><li>메모 문장 → 할 일로 보내기</li><li>메모 체크박스 ↔ Todo 완료 동기화</li><li>일정 → 메모 쓰기, 원본 메모로 돌아가기</li></ul></div>
+    <div class="card"><h3>오늘 대시보드</h3><ul><li>오늘 일정과 할 일을 한눈에</li><li>다크 모드, 백업 내보내기·불러오기</li><li>데이터는 내 브라우저에만 저장</li></ul></div>
+    <div class="card"><h3>✨ AI 도우미 7종</h3><ul><li>내려받아 실행할 때만 쓸 수 있어요</li><li>결과는 미리보기로 먼저, 확인해야 반영</li></ul>
+      <div class="chips"><span class="chip">3줄 요약</span><span class="chip">할 일 찾기</span><span class="chip">한 줄 입력</span><span class="chip">태그 추천</span><span class="chip">글 다듬기</span><span class="chip">오늘 브리핑</span><span class="chip">대화로 추가</span></div></div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>어디까지 만들었나요</h2>
+  <table>
+    <tr><th>단계</th><th>범위</th><th>상태</th></tr>
+    <tr><td>1단계</td><td>AI 없이 동작하는 메모·Todo·캘린더, 연결, 대시보드</td><td>완료</td></tr>
+    <tr><td>2단계</td><td>AI 도우미 7종 (Claude CLI 로그인 우선, API 키 보조)</td><td>구현 완료 · 실제 API 호출 시험 전</td></tr>
+    <tr><td>배포</td><td>GitHub 공개 저장소 + Vercel 웹 체험 버전</td><td>완료</td></tr>
+  </table>
+  <p>1단계만으로도 완성된 앱으로 쓸 수 있고, 2단계는 그 위에 얹는 추가 도우미라는 원칙으로 기획했어요.</p>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <h2>알아두세요</h2>
+  <ul class="ck">
+    <li>웹 체험 버전에서는 AI 기능이 꺼져 있어요. AI는 내려받아 실행할 때 Claude CLI 로그인 또는 API 키로 쓸 수 있어요.</li>
+    <li>AI 버튼을 누르면 해당 메모 내용이 Anthropic으로 전송돼요. 다른 사람의 개인정보나 비밀번호가 담긴 내용에는 쓰지 마세요.</li>
+    <li>실행 방법: 웹에서 바로 체험하거나, Python 3가 있으면 내려받아 시작 파일을 더블클릭하세요. Mac 앱은 Apple 칩 Mac에서 직접 확인했고, Windows용은 만들기만 성공했을 뿐 Windows에서 켜 본 것은 아직이에요.</li>
+    <li>화면의 예시 데이터는 가상이고, MIT 라이선스로 공개했어요.</li>
+  </ul>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <h2>더 보기</h2>
+  <div class="links">
+    <a href="https://memo-planner-sigma.vercel.app" target="_blank" rel="noopener"><span>서비스 바로 써 보기</span><span>↗</span></a>
+    <a href="https://github.com/jeongwonHuh/memo-planner/blob/main/PRD.md" target="_blank" rel="noopener"><span>PRD (제품 요구사항 문서)</span><span>↗</span></a>
+    <a href="https://github.com/jeongwonHuh/memo-planner/blob/main/PLAN-2%EB%8B%A8%EA%B3%84-AI.md" target="_blank" rel="noopener"><span>AI 설계 문서</span><span>↗</span></a>
+    <a href="https://github.com/jeongwonHuh/memo-planner" target="_blank" rel="noopener"><span>GitHub 코드</span><span>↗</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">국민대 AX-Startup 부트캠프 실습 · 기획 허정원</div></footer>
+</body>
+</html>
