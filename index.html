@@ -198,7 +198,7 @@ dialog::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(4px)}
 
 /* 소개 */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.ways .sl{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--gold);font-weight:700;font-size:15.5px;line-height:1.55;color:var(--ivory)}
+.ways .bl{margin:0;padding-left:18px;font-size:15.5px;line-height:1.6;color:var(--soft)}.ways .bl li{display:list-item;list-style:disc;background:none;border:0;padding:0;margin:0 0 5px;border-radius:0}.ways .bl li::marker{color:var(--gold)}.ways .sl{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--gold);font-weight:700;font-size:15.5px;line-height:1.55;color:var(--ivory)}
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sk article{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px}
 .sk h3{margin:0 0 14px;font-size:18px;letter-spacing:-.02em}
@@ -214,8 +214,8 @@ dialog::backdrop{background:rgba(5,8,18,.82);backdrop-filter:blur(4px)}
 @media(max-width:560px){.sk{grid-template-columns:1fr}.cert th{width:auto}.cert td:nth-child(2){width:auto}}
 .about q{display:block;quotes:none;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(30px,4.2vw,52px);line-height:1.2}
 .about p{margin:0 0 16px;color:var(--soft)}
-.facts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
-.facts li{padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--mute)}
+.bl2{margin:0;padding-left:20px;color:var(--soft)}.bl2 li{margin:0 0 10px;line-height:1.7}.bl2 li::marker{color:var(--gold)}.facts{margin:24px 0 0;padding-left:20px;border:0}
+.facts li{padding:0;margin:0 0 12px;border:0;font-size:15.5px;color:var(--soft);line-height:1.7}.facts li::marker{color:var(--gold)}
 .facts b{display:block;color:var(--ivory);font-size:16.5px}
 
 /* 연락처 */
@@ -341,6 +341,23 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
     <span class="scrollcue" aria-hidden="true">SCROLL</span>
   </section>
 
+  <section id="about" style="padding-top:24px">
+    <div class="wrap about">
+      <div>
+        <h2>About</h2>
+        <q>Finding the WHY in everyday life, and turning it into customer experience.</q>
+      </div>
+      <div>
+        <ul class="bl2"><li>일상에서 “왜?”를 발견하는 일로 마케팅을 시작합니다.</li><li>고객을 관찰해 인사이트를 찾고, 브랜드 메시지를 콘텐츠와 캠페인으로 구체화하고, 기획을 실제 고객 접점에서 실행해 증명해 왔습니다.</li><li>한국에서는 콘텐츠와 산학협력 프로젝트로, 영국에서는 음악경영 석사 과정과 현지 행사 운영으로 일했습니다.</li><li>앞으로는 데이터 분석과 AI 활용 역량을 높여, 고객 이해부터 캠페인 실행과 성과 개선까지 잇는 마케터로 성장하겠습니다.</li></ul>
+        <ul class="facts">
+          <li><b>석사 연구 논문: 한국 브랜드의 영국 현지화 전략</b>런던 플래그십 스토어 현장 관찰(N=10), 영국 장기 거주 소비자 설문(N=111), 오프라인 스토어 헤비 유저 심층 인터뷰(N=5)</li>
+          <li><b>UCA 음악경영 석사 Course Representative (2025–2026)</b>학생 건의를 공통 쟁점으로 정리해 교수진에 전달하고, Opportunity Week에 참여하는 글로벌 기업 확대에 기여했습니다.</li>
+          <li><b>성균관대 글로벌융합학부 학생회 (사무기획국장·부학생회장)</b>2년간 학생 자치사업 약 30개를 운영했고, 신규 교과목 20개와 전문가 특강 10회를 개설했습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section style="padding:56px 0 80px">
     <div class="wrap">
       <ul class="nums" aria-label="핵심 수치">
@@ -359,10 +376,10 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
       <p class="sub">일하는 방식 네 가지와, 그 근거가 되는 실적이에요. 사진은 이해를 돕는 예시 이미지예요.</p>
       <ol class="flow" aria-label="일하는 순서"><li><a href="#w1"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b>관찰·인사이트</b></a></li><li><a href="#w2"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></span><b>콘텐츠·캠페인</b></a></li><li><a href="#w3"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 005 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><b>고객 접점 실행</b></a></li><li><a href="#w4"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg></span><b>이해관계자 연결</b></a></li></ol>
       <ul class="ways">
-        <li id="w1"><img src="assets/img/ways-insight.jpg" alt="노트북 위 종이를 들고 자료를 살펴보는 사람(예시 사진)" loading="lazy"><div><h3>고객을 관찰하고 인사이트를 찾습니다</h3><p>포토이즘 과제에서 설문(N=71)과 경쟁사 비교로 “일상 기록”을 “자아 탐색”으로 넓히는 방향을 제안했습니다.</p><p class="sl">실전마케팅학회에서 3회의 기업 산학협력 프로젝트에서 수상하여, 실제 기업의 과제를 해결했어요.</p></div></li>
-        <li id="w2"><img src="assets/img/ways-content.jpg" alt="노트북 앞에서 스마트폰으로 콘텐츠를 만드는 사람(예시 사진)" loading="lazy"><div><h3>메시지를 콘텐츠와 캠페인으로 만듭니다</h3><p>워너뮤직코리아에서 약 3주간 SNS 콘텐츠 90건을 만들었고, 틱톡 최대 조회수 82만 회를 기록했습니다.</p><p class="sl">실무에서도 타깃 고객과 플랫폼의 특성을 반영한 콘텐츠 기획·제작으로, 실제 마케팅 성과를 만들어 냈습니다.</p></div></li>
-        <li id="w3"><img src="assets/img/ways-tour.jpg" alt="동상 앞에 모여 도시를 둘러보는 사람들(예시 사진)" loading="lazy"><div><h3>기획을 실제 고객 접점에서 실행합니다</h3><p>로컬 투어 ‘돌레길’을 기획해 실제 투어 3회를 운영했고, 첫 달 매출 약 100만 원을 만들었습니다.</p><p class="sl">혜화의 숨은 역사·문화 자산을 2030세대의 로컬 관광 경험으로 상품화</p><p class="sl">영국∙한국에서 14차례 50명 이상 대규모 온오프라인 행사를 기획∙주최했어요.</p></div></li>
-        <li id="w4"><img src="assets/img/ways-network.jpg" alt="탁자에 둘러앉아 협의하는 사람들(예시 사진)" loading="lazy"><div><h3>여러 이해관계자를 연결합니다</h3><p>학회 대외협력부장으로 50개사에 제안서를 보내 10건의 미팅을 거쳐 최종 2건의 산학협력을 성사시켰습니다.</p><p class="sl">학생회, 학회, 동아리 등 45회의 단체 활동에서 리더십을 함양, 대외 협력 및 커뮤니케이션 역량을 길렀어요.</p></div></li>
+        <li id="w1"><img src="assets/img/ways-insight.jpg" alt="노트북 위 종이를 들고 자료를 살펴보는 사람(예시 사진)" loading="lazy"><div><h3>고객을 관찰하고 인사이트를 찾습니다</h3><ul class="bl"><li>포토이즘 과제에서 설문(N=71)과 경쟁사 비교로 “일상 기록”을 “자아 탐색”으로 넓히는 방향을 제안했습니다.</li><li>실전마케팅학회에서 3회의 기업 산학협력 프로젝트에서 수상하여, 실제 기업의 과제를 해결했어요.</li></ul></div></li>
+        <li id="w2"><img src="assets/img/ways-content.jpg" alt="노트북 앞에서 스마트폰으로 콘텐츠를 만드는 사람(예시 사진)" loading="lazy"><div><h3>메시지를 콘텐츠와 캠페인으로 만듭니다</h3><ul class="bl"><li>워너뮤직코리아에서 약 3주간 SNS 콘텐츠 90건을 만들었고, 틱톡 최대 조회수 82만 회를 기록했습니다.</li><li>실무에서도 타깃 고객과 플랫폼의 특성을 반영한 콘텐츠 기획·제작으로, 실제 마케팅 성과를 만들어 냈습니다.</li></ul></div></li>
+        <li id="w3"><img src="assets/img/ways-tour.jpg" alt="동상 앞에 모여 도시를 둘러보는 사람들(예시 사진)" loading="lazy"><div><h3>기획을 실제 고객 접점에서 실행합니다</h3><ul class="bl"><li>로컬 투어 ‘돌레길’을 기획해 실제 투어 3회를 운영했고, 첫 달 매출 약 100만 원을 만들었습니다.</li><li>혜화의 숨은 역사·문화 자산을 2030세대의 로컬 관광 경험으로 상품화</li><li>영국∙한국에서 14차례 50명 이상 대규모 온오프라인 행사를 기획∙주최했어요.</li></ul></div></li>
+        <li id="w4"><img src="assets/img/ways-network.jpg" alt="탁자에 둘러앉아 협의하는 사람들(예시 사진)" loading="lazy"><div><h3>여러 이해관계자를 연결합니다</h3><ul class="bl"><li>학회 대외협력부장으로 50개사에 제안서를 보내 10건의 미팅을 거쳐 최종 2건의 산학협력을 성사시켰습니다.</li><li>학생회, 학회, 동아리 등 45회의 단체 활동에서 리더십을 함양, 대외 협력 및 커뮤니케이션 역량을 길렀어요.</li></ul></div></li>
       </ul>
     </div>
   </section>
@@ -476,23 +493,6 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap about">
-      <div>
-        <h2>About</h2>
-        <q>Finding the WHY in everyday life, and turning it into customer experience.</q>
-      </div>
-      <div>
-        <p>저는 일상에서 “왜?”를 발견하는 일로 마케팅을 시작합니다. 고객을 관찰해 인사이트를 찾고, 브랜드 메시지를 콘텐츠와 캠페인으로 구체화하고, 기획을 실제 고객 접점에서 실행해 증명해 왔습니다.</p>
-        <p>한국에서는 콘텐츠와 산학협력 프로젝트로, 영국에서는 음악경영 석사 과정과 현지 행사 운영으로 일했습니다. 앞으로는 데이터 분석과 AI 활용 역량을 높여, 고객 이해부터 캠페인 실행과 성과 개선까지 잇는 마케터로 성장하겠습니다.</p>
-        <ul class="facts">
-          <li><b>석사 연구 논문: 한국 브랜드의 영국 현지화 전략</b>런던 플래그십 스토어 현장 관찰(N=10), 영국 장기 거주 소비자 설문(N=111), 오프라인 스토어 헤비 유저 심층 인터뷰(N=5)</li>
-          <li><b>UCA 음악경영 석사 Course Representative (2025–2026)</b>학생 건의를 공통 쟁점으로 정리해 교수진에 전달하고, Opportunity Week에 참여하는 글로벌 기업 확대에 기여했습니다.</li>
-          <li><b>성균관대 글로벌융합학부 학생회 (사무기획국장·부학생회장)</b>2년간 학생 자치사업 약 30개를 운영했고, 신규 교과목 20개와 전문가 특강 10회를 개설했습니다.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
@@ -517,7 +517,7 @@ footer{padding:28px 0 60px;border-top:1px solid var(--line);font-size:13.5px;col
 <button id="top-btn" type="button" aria-label="맨 위로">↑</button>
 <div id="toast" role="status" aria-live="polite"></div>
 <nav id="dock" aria-label="섹션 이동">
-  <a href="#projects">프로젝트</a><a href="#lab">AI Lab</a><a href="#skills">도구</a><a href="#about">소개</a><a href="#contact">연락처</a>
+  <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#lab">AI Lab</a><a href="#skills">도구</a><a href="#contact">연락처</a>
 </nav>
 
 <dialog id="dlg" aria-labelledby="dlg-title">
